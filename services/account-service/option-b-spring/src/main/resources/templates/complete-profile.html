@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A few more details</title><link rel="stylesheet" th:href="@{/css/accounts.css}"></head>
+<body>
+<main class="card">
+  <p class="brand">Matts Accounts</p>
+  <h1 th:text="${app.name} + ' needs a few more details'">A few more details</h1>
+  <p class="note">Your account works across all apps. These details are only shared with this app.</p>
+  <form method="post" th:action="@{/complete-profile(app=${appId},continue=${next})}">
+    <th:block th:replace="~{fields :: appFields}"></th:block>
+    <button type="submit">Continue</button>
+  </form>
+</main>
+</body>
+</html>

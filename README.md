@@ -100,7 +100,16 @@ CI runs all of the above on Python 3.10–3.13 for every push and pull request.
 src/mattslib/      library code (one focused module per concern)
 tests/            pytest suite
 docs/adr/         architecture decision records — the "why" behind design choices
+services/         reusable services in other languages, kept apart from the Python package
 ```
+
+## Services
+
+Not part of the Python package and not installed by `pip`:
+
+- [`services/account-service/`](services/account-service/): one sign-up and sign-in for all my
+  apps, with per-app profile fields. Two prototypes to compare: Keycloak and a custom Spring Boot
+  service.
 
 ## Roadmap
 

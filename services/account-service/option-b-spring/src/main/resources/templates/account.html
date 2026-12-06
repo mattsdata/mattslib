@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account</title><link rel="stylesheet" th:href="@{/css/accounts.css}"></head>
+<body>
+<main class="card">
+  <p class="brand">Matts Accounts</p>
+  <h1 th:text="'Hello, ' + ${account.username}">Hello</h1>
+  <table>
+    <tr><td>Email</td><td th:text="${account.email}"></td></tr>
+    <tr th:each="entry : ${apps}">
+      <td th:text="${entry.value.name}">App</td>
+      <td>
+        <span th:if="${#maps.isEmpty(perApp[entry.key])}" class="note">No extra details</span>
+        <div th:each="v : ${perApp[entry.key]}" th:text="${v.key} + ': ' + ${v.value}"></div>
+      </td>
+    </tr>
+  </table>
+  <form method="post" th:action="@{/logout}"><button type="submit">Sign out</button></form>
+</main>
+</body>
+</html>

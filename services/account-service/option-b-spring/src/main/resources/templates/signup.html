@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account</title><link rel="stylesheet" th:href="@{/css/accounts.css}"></head>
+<body>
+<main class="card">
+  <p class="brand">Matts Accounts</p>
+  <h1 th:text="${app != null} ? 'Create your account for ' + ${app.name} : 'Create your account'">Create your account</h1>
+  <form method="post" th:action="@{/signup(app=${appId})}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required th:value="${values['username']}">
+    <p class="err" th:if="${errors['username']}" th:text="${errors['username']}"></p>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required th:value="${values['email']}">
+    <p class="err" th:if="${errors['email']}" th:text="${errors['email']}"></p>
+    <label for="password">Password (10+ characters)</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required minlength="10">
+    <p class="err" th:if="${errors['password']}" th:text="${errors['password']}"></p>
+    <div class="app-fields" th:if="${!#lists.isEmpty(fields)}">
+      <p class="note" th:text="${app.name} + ' also needs:'">This app also needs:</p>
+      <th:block th:replace="~{fields :: appFields}"></th:block>
+    </div>
+    <button type="submit">Create account</button>
+  </form>
+  <p class="note">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+</main>
+</body>
+</html>

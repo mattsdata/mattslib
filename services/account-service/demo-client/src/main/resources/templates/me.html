@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed in</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#0f1117;color:#e8eaf0;display:grid;place-items:center;min-height:100vh}
+  main{width:min(560px,94vw);background:#181b24;border:1px solid #2a2f3c;border-radius:14px;padding:24px}
+  p{color:#9aa3b5;margin:0 0 12px} table{width:100%;border-collapse:collapse} td{border-top:1px solid #2a2f3c;padding:7px 4px}
+  td:first-child{color:#9aa3b5;width:40%} button{margin-top:18px;padding:10px 14px;border:0;border-radius:8px;background:#6ea8fe;color:#fff;font-weight:600}
+</style></head>
+<body><main>
+  <p th:text="${option} + ' → ' + ${app}">Option</p>
+  <h1 th:text="'Signed in as ' + ${username}">Signed in</h1>
+  <table>
+    <tr><td>Email</td><td th:text="${email}"></td></tr>
+    <tr><td>User id (same in every app)</td><td th:text="${subject}"></td></tr>
+    <tr th:each="e : ${appProfile}"><td th:text="${e.key}"></td><td th:text="${e.value}"></td></tr>
+  </table>
+  <form method="post" th:action="@{/logout}"><button type="submit">Sign out of this demo</button></form>
+</main></body></html>

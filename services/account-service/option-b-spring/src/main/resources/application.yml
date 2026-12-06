@@ -1,0 +1,62 @@
+# Option B: custom Spring Boot account service.
+# Runs on 8190 (8080 is Media Studio, 8090 is AI University, 8180 is Keycloak in option A).
+server:
+  port: 8190
+  servlet:
+    session:
+      cookie:
+        # Browsers share cookies across ports on localhost, so every app needs its own name.
+        name: ACCOUNTS_SESSION
+
+spring:
+  application:
+    name: account-service
+  datasource:
+    # A file database in ./data for the prototype. Switch to Postgres before going public.
+    url: jdbc:h2:file:${accounts.data-dir}/accounts;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+accounts:
+  issuer: http://localhost:8190
+  data-dir: ./data
+  # Each app: its client id, the pages it may return to, and the extra fields it needs.
+  apps:
+    ai-university:
+      name: AI University
+      redirect-uris:
+        - http://localhost:8090/login/oauth2/code/accounts
+        - http://localhost:8095/login/oauth2/code/b-university
+      post-logout-redirect-uris:
+        - http://localhost:8090/
+        - http://localhost:8095/
+      fields:
+        - key: displayName
+          label: Name to show on your progress
+          required: true
+        - key: learningGoal
+          label: What do you want to learn?
+          type: select
+          options: [AI engineer, Data scientist, Researcher, Just curious]
+    demo-app:
+      name: Demo App
+      redirect-uris:
+        - http://localhost:8095/login/oauth2/code/b-demo
+      post-logout-redirect-uris:
+        - http://localhost:8095/
+      fields:
+        - key: phone
+          label: Phone
+          type: tel
+          required: true
+        - key: organisation
+          label: Organisation
+          required: true
+        - key: country
+          label: Country
+          type: select
+          options: [India, United Kingdom, Other]
