@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in</title><link rel="stylesheet" th:href="@{/css/accounts.css}"></head>
+<body>
+<main class="card">
+  <p class="brand">Matts Accounts</p>
+  <h1 th:text="${app != null} ? 'Sign in to ' + ${app.name} : 'Sign in'">Sign in</h1>
+  <p class="err" th:if="${param.error}">Wrong username or password.</p>
+  <p class="note" th:if="${param.logout}">You are signed out.</p>
+  <form method="post" th:action="@{/login}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="note">New here? <a th:href="@{/signup(app=${appId})}">Create an account</a></p>
+</main>
+</body>
+</html>

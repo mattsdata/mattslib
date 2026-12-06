@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account service demo</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#0f1117;color:#e8eaf0;display:grid;place-items:center;min-height:100vh}
+  main{width:min(760px,94vw)} h1{font-size:24px} p{color:#9aa3b5}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px} .col{background:#181b24;border:1px solid #2a2f3c;border-radius:14px;padding:20px}
+  h2{font-size:17px;margin:0 0 4px} a.btn{display:block;margin-top:12px;padding:10px 12px;border-radius:8px;background:#6ea8fe;color:#fff;text-decoration:none;font-weight:600;text-align:center}
+  @media (max-width:600px){.cols{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+  <h1>Account service: option A vs option B</h1>
+  <p>This page stands in for any app. Sign in as AI University (asks for little) or as Demo App (asks for more).</p>
+  <div class="cols">
+    <section class="col"><h2>Option A · Keycloak</h2><p>localhost:8180</p>
+      <a class="btn" href="/oauth2/authorization/a-university">Sign in to AI University</a>
+      <a class="btn" href="/oauth2/authorization/a-demo">Sign in to Demo App</a></section>
+    <section class="col"><h2>Option B · Custom Spring Boot</h2><p>localhost:8190</p>
+      <a class="btn" href="/oauth2/authorization/b-university">Sign in to AI University</a>
+      <a class="btn" href="/oauth2/authorization/b-demo">Sign in to Demo App</a></section>
+  </div>
+</main></body></html>

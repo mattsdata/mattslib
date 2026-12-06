@@ -1,0 +1,48 @@
+# Demo app on 8095. It plays two apps (AI University and Demo App) against both options.
+server:
+  port: 8095
+  servlet:
+    session:
+      cookie:
+        name: DEMO_SESSION
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          a-university: &public
+            provider: keycloak
+            client-id: ai-university
+            client-name: "Option A: AI University"
+            client-authentication-method: none
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: [openid, profile, email]
+          a-demo:
+            <<: *public
+            client-id: demo-app
+            client-name: "Option A: Demo App"
+          b-university:
+            <<: *public
+            provider: custom
+            client-name: "Option B: AI University"
+          b-demo:
+            <<: *public
+            provider: custom
+            client-id: demo-app
+            client-name: "Option B: Demo App"
+        provider:
+          # Endpoints are listed instead of an issuer-uri so this app starts even when a server is down.
+          keycloak:
+            authorization-uri: http://localhost:8180/realms/matts/protocol/openid-connect/auth
+            token-uri: http://localhost:8180/realms/matts/protocol/openid-connect/token
+            jwk-set-uri: http://localhost:8180/realms/matts/protocol/openid-connect/certs
+            user-info-uri: http://localhost:8180/realms/matts/protocol/openid-connect/userinfo
+            user-name-attribute: preferred_username
+          custom:
+            authorization-uri: http://localhost:8190/oauth2/authorize
+            token-uri: http://localhost:8190/oauth2/token
+            jwk-set-uri: http://localhost:8190/oauth2/jwks
+            user-info-uri: http://localhost:8190/userinfo
+            user-name-attribute: preferred_username

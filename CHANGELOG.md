@@ -5,6 +5,10 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `services/account-service/`: shared account service prototypes (Keycloak and custom
+  Spring Boot) with per-app profile fields, plus a demo client. Separate from the Python package.
+
 ## [1.1.0] - 2026-11-03
 
 ### Added

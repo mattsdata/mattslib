@@ -1,0 +1,27 @@
+name: Account service
+
+on:
+  push:
+    branches: [main]
+    paths: ["services/account-service/**"]
+  pull_request:
+    paths: ["services/account-service/**"]
+
+jobs:
+  option-b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Test option B
+        run: mvn -B test
+        working-directory: services/account-service/option-b-spring
+      - name: Build demo client
+        run: mvn -B package -DskipTests
+        working-directory: services/account-service/demo-client
+      - name: Realm file is valid JSON
+        run: python -m json.tool services/account-service/option-a-keycloak/realm/matts-realm.json > /dev/null

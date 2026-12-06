@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<!-- One input per extra field the app declared in application.yml. -->
+<th:block th:fragment="appFields">
+  <th:block th:each="f : ${fields}">
+    <label th:for="'f.' + ${f.key}" th:text="${f.label} + (${f.required} ? '' : ' (optional)')">Field</label>
+    <select th:if="${f.type == 'select'}" th:id="'f.' + ${f.key}" th:name="'f.' + ${f.key}" th:required="${f.required}">
+      <option value="">Choose…</option>
+      <option th:each="o : ${f.options}" th:value="${o}" th:text="${o}" th:selected="${values['f.' + f.key] == o or values[f.key] == o}"></option>
+    </select>
+    <input th:unless="${f.type == 'select'}" th:id="'f.' + ${f.key}" th:name="'f.' + ${f.key}"
+           th:type="${f.type}" th:required="${f.required}"
+           th:value="${values['f.' + f.key] != null ? values['f.' + f.key] : values[f.key]}">
+    <p class="err" th:if="${errors[f.key]}" th:text="${errors[f.key]}"></p>
+  </th:block>
+</th:block>
+</body>
+</html>
